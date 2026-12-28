@@ -27,8 +27,16 @@ public class JsoupHabrParser implements HabrParser {
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd, HH:mm");
 
-    private final AuthorParser authorParser = new AuthorParser();
+    private final AuthorParser authorParser;
     private final Map<String, ParsedAuthorDto> authorCache = new HashMap<>();
+
+    public JsoupHabrParser() {
+        this(new AuthorParser());
+    }
+
+    public JsoupHabrParser(AuthorParser authorParser) {
+        this.authorParser = authorParser;
+    }
 
     @Override
     public List<ParsedPublicationDto> parseArticles() {
@@ -52,7 +60,7 @@ public class JsoupHabrParser implements HabrParser {
         return articles;
     }
 
-    private List<ParsedPublicationDto> parsePage(Document document) {
+    public List<ParsedPublicationDto> parsePage(Document document) {
         List<ParsedPublicationDto> articles = new ArrayList<>();
         Elements snippets = document.select(".article-snippet");
 

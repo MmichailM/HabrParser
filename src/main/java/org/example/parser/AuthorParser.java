@@ -1,4 +1,3 @@
-
 package org.example.parser;
 
 import lombok.extern.slf4j.Slf4j;
@@ -14,12 +13,22 @@ import java.math.BigDecimal;
 public class AuthorParser {
     private static final String PROFILE_URL = "https://habr.com/ru/users/%s/";
 
+    private final ProfileLoader profileLoader;
+
+    public AuthorParser() {
+        this(url -> Jsoup.connect(url).timeout(30000).get());
+    }
+
+    public AuthorParser(ProfileLoader profileLoader) {
+        this.profileLoader = profileLoader;
+    }
+
     public ParsedAuthorDto loadAuthor(String nickname) {
         String url = PROFILE_URL.formatted(nickname);
         log.debug("Загрузка профиля: {}", url);
 
         try {
-            Document page = Jsoup.connect(url).timeout(30000).get();
+            Document page = profileLoader.load(url);
 
             BigDecimal rating = parseNumber(findStat(page, "Рейтинг"));
             BigDecimal followers = parseNumber(findStat(page, "Подписчики"));
@@ -88,5 +97,10 @@ public class AuthorParser {
         }
 
         return new BigDecimal(value).multiply(BigDecimal.valueOf(multiplier));
+    }
+
+    @FunctionalInterface
+    public interface ProfileLoader {
+        Document load(String url) throws IOException;
     }
 }
