@@ -1,4 +1,3 @@
-
 package org.example.app;
 
 import lombok.extern.slf4j.Slf4j;
@@ -14,6 +13,13 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class SyncScheduler {
     public ScheduledExecutorService start(HabrParser habrParser, HabrSyncService syncService) {
+        return start(habrParser, syncService, 5, TimeUnit.MINUTES);
+    }
+
+    public ScheduledExecutorService start(HabrParser habrParser,
+                                          HabrSyncService syncService,
+                                          long interval,
+                                          TimeUnit unit) {
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
 
         Runnable syncTask = () -> {
@@ -33,9 +39,9 @@ public class SyncScheduler {
             }
         };
 
-        scheduler.scheduleWithFixedDelay(syncTask, 0, 5, TimeUnit.MINUTES);
+        scheduler.scheduleWithFixedDelay(syncTask, 0, interval, unit);
 
-        log.info("Синхронизация запланирована с интервалом 5 минут после завершения предыдущей");
+        log.info("Синхронизация запланирована с интервалом {} {}", interval, unit);
 
         return scheduler;
     }
