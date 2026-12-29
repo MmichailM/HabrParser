@@ -4,6 +4,7 @@ import org.example.dto.ParsedPublicationDto.ParsedAuthorDto;
 import org.example.parser.AuthorParser;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -14,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class AuthorParserTest {
 
     @Test
+    @DisplayName("Профиль автора: разбираются имя, рейтинг и подписчики")
     void parsesAuthorProfile() {
         AuthorParser parser = new AuthorParser(url -> createProfile(
                 "Иван Петров",
@@ -30,6 +32,7 @@ class AuthorParserTest {
     }
 
     @Test
+    @DisplayName("Профиль автора: без имени используется никнейм")
     void usesNicknameWhenNameIsMissing() {
         AuthorParser parser = new AuthorParser(url -> createProfile(
                 "",
@@ -43,6 +46,7 @@ class AuthorParserTest {
     }
 
     @Test
+    @DisplayName("Профиль автора: число подписчиков с суффиксом M")
     void parsesMillionsInFollowersCount() {
         AuthorParser parser = new AuthorParser(url -> createProfile(
                 "Иван Петров",
@@ -52,10 +56,11 @@ class AuthorParserTest {
 
         ParsedAuthorDto author = parser.loadAuthor("ivan");
 
-        assertEquals(1_500_000, author.followersCount());
+        assertEquals(1500000, author.followersCount());
     }
 
     @Test
+    @DisplayName("Профиль автора: без статистики рейтинг и подписчики равны null")
     void returnsNullStatisticsWhenTheyAreMissing() {
         AuthorParser parser = new AuthorParser(url -> Jsoup.parse(
                 "<div class=\"title\"><span class=\"name\">Иван Петров</span></div>"
@@ -69,6 +74,7 @@ class AuthorParserTest {
     }
 
     @Test
+    @DisplayName("Профиль автора: при ошибке загрузки возвращается автор с никнеймом")
     void returnsFallbackAuthorWhenProfileLoadingFails() {
         AuthorParser parser = new AuthorParser(url -> {
             throw new IOException("Ошибка загрузки");

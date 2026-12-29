@@ -14,6 +14,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -58,6 +59,7 @@ class HabrSyncServiceTest {
     }
 
     @Test
+    @DisplayName("Сервис: новые сущности сохраняются, транзакция фиксируется")
     void savesNewEntitiesAndCommitsTransaction() {
         ParsedPublicationDto dto = createDto(100, "https://habr.com/ru/articles/1/");
 
@@ -87,6 +89,7 @@ class HabrSyncServiceTest {
     }
 
     @Test
+    @DisplayName("Сервис: существующая статья обновляется без создания дубликатов")
     void updatesExistingPublicationWithoutCreatingDuplicates() {
         ParsedPublicationDto dto = createDto(900, "https://habr.com/ru/articles/2/");
 
@@ -124,6 +127,7 @@ class HabrSyncServiceTest {
     }
 
     @Test
+    @DisplayName("Сервис: при ошибке сохранения выполняется rollback")
     void rollsBackTransactionWhenSavingPublicationFails() {
         ParsedPublicationDto dto = createDto(100, "https://habr.com/ru/articles/3/");
 

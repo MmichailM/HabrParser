@@ -6,6 +6,7 @@ import org.example.entity.Category;
 import org.example.entity.Info;
 import org.example.entity.Publication;
 import org.example.mapper.PublicationMapper;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -18,6 +19,7 @@ class PublicationMapperTest {
     private final PublicationMapper mapper = new PublicationMapper();
 
     @Test
+    @DisplayName("Маппер: создание Publication с двусторонними связями")
     void toPublicationEntityCreatesPublicationWithBidirectionalRelations() {
         Author author = new Author();
         author.setNickname("test_author");
@@ -51,6 +53,7 @@ class PublicationMapperTest {
     }
 
     @Test
+    @DisplayName("Маппер: обновление статьи без потери первичного ключа")
     void updatePublicationEntityChangesFieldsWithoutLosingId() {
         Author oldAuthor = new Author();
         oldAuthor.setNickname("old_author");

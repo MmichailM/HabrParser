@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class SyncScheduler {
     public ScheduledExecutorService start(HabrParser habrParser, HabrSyncService syncService) {
-        return start(habrParser, syncService, 5, TimeUnit.MINUTES);
+        return start(habrParser, syncService, 20, TimeUnit.MINUTES);
     }
 
     public ScheduledExecutorService start(HabrParser habrParser,

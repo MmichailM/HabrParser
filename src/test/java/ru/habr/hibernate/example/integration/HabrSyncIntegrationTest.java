@@ -13,10 +13,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.cfg.Configuration;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -79,6 +76,7 @@ class HabrSyncIntegrationTest {
     }
 
     @Test
+    @DisplayName("Insert: статьи сохраняются без дублирования общих авторов и категорий")
     void doesNotCreateDuplicateAuthorsAndCategories() {
         ParsedPublicationDto first = createDto(
                 "Первая статья",
@@ -123,6 +121,7 @@ class HabrSyncIntegrationTest {
     }
 
     @Test
+    @DisplayName("Update: повторная синхронизация обновляет просмотры и рейтинг без дубликатов")
     void updatesExistingPublication() {
         ParsedPublicationDto first = createDto(
                 "Тестовая статья",
@@ -190,6 +189,7 @@ class HabrSyncIntegrationTest {
     }
 
     @Test
+    @DisplayName("Rollback: некорректные данные не оставляют осиротевших записей")
     void rollsBackTransactionWhenPublicationIsInvalid() {
         ParsedPublicationDto invalid = new ParsedPublicationDto(
                 null,

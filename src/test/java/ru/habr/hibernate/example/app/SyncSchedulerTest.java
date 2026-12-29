@@ -4,6 +4,7 @@ import org.example.app.SyncScheduler;
 import org.example.dto.ParsedPublicationDto;
 import org.example.parser.HabrParser;
 import org.example.service.HabrSyncService;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -18,6 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class SyncSchedulerTest {
 
     @Test
+    @DisplayName("Периодичность: планировщик повторно запускает задачу через заданный интервал")
     void runsTaskPeriodically() throws InterruptedException {
         int expectedCalls = 3;
         long interval = 100;
@@ -63,6 +65,7 @@ class SyncSchedulerTest {
     }
 
     @Test
+    @DisplayName("Живучесть: после ошибки в первом цикле планировщик продолжает работу")
     void continuesRunningAfterException() throws InterruptedException {
         int expectedCalls = 3;
 

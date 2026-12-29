@@ -7,6 +7,7 @@ import org.example.parser.JsoupHabrParser;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -38,6 +39,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: разбор сохранённой страницы")
     void parsesFirstPage() throws IOException {
         List<ParsedPublicationDto> publications =
                 parser.parsePage(loadPage("page1.html"));
@@ -65,6 +67,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: разбор всех трёх сохранённых страниц")
     void parsesAllThreePages() throws IOException {
         for (int page = 1; page <= 3; page++) {
             List<ParsedPublicationDto> publications =
@@ -86,6 +89,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: точное число просмотров берётся из атрибута title")
     void usesExactViewsCountFromTitleAttribute() throws IOException {
         List<ParsedPublicationDto> publications =
                 parser.parsePage(loadPage("page1.html"));
@@ -94,6 +98,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: разбор даты публикации")
     void parsesPublicationDate() throws IOException {
         List<ParsedPublicationDto> publications =
                 parser.parsePage(loadPage("page1.html"));
@@ -105,6 +110,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: для страницы без публикаций возвращается пустой список")
     void returnsEmptyListWhenPageHasNoPublications() {
         Document document = Jsoup.parse(
                 "<html><body></body></html>",
@@ -117,6 +123,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: пропуск публикации без ссылки")
     void skipsPublicationWithoutTitleLink() {
         Document document = Jsoup.parse("""
                 <article class="article-snippet">
@@ -130,6 +137,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: пропуск публикации с некорректной датой")
     void skipsPublicationWithInvalidDate() {
         Document document = createDocument(
                 "неправильная дата",
@@ -144,6 +152,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: пропуск публикации с некорректным временем чтения")
     void skipsPublicationWithInvalidReadingTime() {
         Document document = createDocument(
                 "2026-12-28, 21:10",
@@ -158,6 +167,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: пропуск публикации с некорректным числом просмотров")
     void skipsPublicationWithInvalidViewsCount() {
         Document document = createDocument(
                 "2026-12-28, 21:10",
@@ -172,6 +182,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: пропуск публикации без автора")
     void skipsPublicationWhenAuthorIsMissing() {
         Document document = Jsoup.parse("""
                 <article class="article-snippet">
@@ -193,6 +204,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: разбор категорий и их slug")
     void parsesCategories() {
         Document document = createDocument(
                 "2026-12-28, 21:10",
@@ -224,6 +236,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: без картинки imageUrl равен null")
     void returnsNullImageUrlWhenImageIsMissing() {
         Document document = createDocument(
                 "2026-12-28, 21:10",
@@ -239,6 +252,7 @@ class JsoupHabrParserTest {
     }
 
     @Test
+    @DisplayName("Парсер: при пустом src imageUrl равен null")
     void returnsNullImageUrlWhenImageHasNoSource() {
         Document document = createDocument(
                 "2026-12-28, 21:10",
